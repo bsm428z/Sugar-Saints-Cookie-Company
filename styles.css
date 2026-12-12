@@ -1,13 +1,15 @@
-/* Sugar Saints Cookie Company — Whimsical Bakery Aesthetic */
+/* Sugar Saints Cookie Company — Subtle Winter / Christmas Theme */
 
 :root {
-  --cream: #FDF8F3;
-  --blush: #F4D7D0;
-  --dusty-rose: #C97B7B;
-  --sage: #A8B5A2;
-  --soft-gold: #D4AF7F;
-  --charcoal: #3A3A3A;
-  --text: #4A3F3A;
+  --cream: #FBF7F2;
+  --frost: #E8F0F4;
+  --blush: #E8D0CB;
+  --dusty-rose: #B86B6B;
+  --pine: #5C7A6A;
+  --sage: #8FA396;
+  --soft-gold: #C9A86C;
+  --charcoal: #2F3432;
+  --text: #3F4542;
   --white: #FFFFFF;
 }
 
@@ -27,22 +29,49 @@ body {
   color: var(--text);
   line-height: 1.6;
   font-weight: 400;
+  position: relative;
+}
+
+/* Very subtle falling snow (CSS only, low opacity) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 30% 65%, rgba(255,255,255,0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 75% 40%, rgba(255,255,255,0.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 20% 90%, rgba(255,255,255,0.3) 50%, transparent 51%);
+  background-size: 100% 100%;
+  opacity: 0.45;
+  animation: snow-drift 28s linear infinite;
+}
+
+@keyframes snow-drift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 20px 80px, -15px 100px, 10px 60px, -20px 90px, 15px 70px, -10px 110px; }
 }
 
 .container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
 }
 
 /* Header */
 .header {
   position: sticky;
   top: 0;
-  background: rgba(253, 248, 243, 0.95);
-  backdrop-filter: blur(10px);
+  background: rgba(251, 247, 242, 0.92);
+  backdrop-filter: blur(12px);
   z-index: 100;
-  border-bottom: 1px solid rgba(201, 123, 123, 0.15);
+  border-bottom: 1px solid rgba(92, 122, 106, 0.12);
   padding: 0.75rem 0;
 }
 
@@ -90,7 +119,20 @@ body {
 .hero {
   text-align: center;
   padding: 5rem 0 4rem;
-  background: linear-gradient(180deg, var(--cream) 0%, #F8F0EA 100%);
+  background: linear-gradient(180deg, #F5F8FA 0%, var(--cream) 55%, #F4EDE6 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '❄';
+  position: absolute;
+  top: 1.25rem;
+  right: 8%;
+  font-size: 1.1rem;
+  opacity: 0.25;
+  color: var(--pine);
+  pointer-events: none;
 }
 
 .hero-logo {
@@ -119,7 +161,15 @@ body {
   font-size: 0.95rem;
   letter-spacing: 0.05em;
   color: var(--sage);
-  margin-bottom: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.seasonal-note {
+  font-size: 0.9rem;
+  color: var(--pine);
+  letter-spacing: 0.04em;
+  margin-bottom: 1.75rem;
+  opacity: 0.85;
 }
 
 .btn {
@@ -135,17 +185,19 @@ body {
 .btn-primary {
   background: var(--dusty-rose);
   color: white;
-  box-shadow: 0 4px 15px rgba(201, 123, 123, 0.3);
+  box-shadow: 0 4px 15px rgba(184, 107, 107, 0.28);
 }
 
 .btn-primary:hover {
-  background: #B86A6A;
+  background: #A55A5A;
   transform: translateY(-2px);
 }
 
 /* Sections */
 section {
   padding: 5rem 0;
+  position: relative;
+  z-index: 1;
 }
 
 h2 {
@@ -171,7 +223,8 @@ h2 {
   margin: 0 auto 3rem;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  box-shadow: 0 10px 30px rgba(47, 52, 50, 0.1);
+  border: 1px solid rgba(201, 168, 108, 0.25);
 }
 
 .slideshow-container {
@@ -195,7 +248,7 @@ h2 {
 .slideshow-dots {
   text-align: center;
   padding: 0.75rem 0;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.92);
 }
 
 .dot {
@@ -241,7 +294,7 @@ h2 {
   border-radius: 20px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  box-shadow: 0 10px 30px rgba(47, 52, 50, 0.08);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
   background: white;
   border: 3px solid transparent;
@@ -252,7 +305,7 @@ h2 {
 
 .gallery-item:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(201, 123, 123, 0.18);
+  box-shadow: 0 20px 40px rgba(184, 107, 107, 0.16);
 }
 
 .gallery-item img {
@@ -269,7 +322,7 @@ h2 {
 
 /* About */
 .about-section {
-  background: #F8F0EA;
+  background: linear-gradient(180deg, #F0F4F3 0%, #F6F0EA 100%);
 }
 
 .about-content {
@@ -285,7 +338,7 @@ h2 {
 
 /* Order Steps */
 .order-section {
-  background: white;
+  background: var(--white);
 }
 
 .steps {
@@ -330,7 +383,7 @@ h2 {
 
 /* Contact */
 .contact-section {
-  background: linear-gradient(180deg, #F8F0EA 0%, var(--cream) 100%);
+  background: linear-gradient(180deg, #F0F4F3 0%, var(--cream) 100%);
 }
 
 .contact-grid {
@@ -345,7 +398,8 @@ h2 {
   padding: 1.75rem;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 20px rgba(47, 52, 50, 0.05);
+  border: 1px solid rgba(201, 168, 108, 0.15);
 }
 
 .contact-card h3 {
@@ -372,11 +426,13 @@ h2 {
 
 /* Footer */
 .footer {
-  background: var(--charcoal);
+  background: linear-gradient(180deg, #2F3432 0%, #252A28 100%);
   color: #E8E0D8;
   text-align: center;
   padding: 2rem 0;
   font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
 }
 
 .footer .small {
@@ -430,6 +486,10 @@ h2 {
   }
   .hero-logo {
     height: 110px;
+  }
+  .hero::after {
+    right: 1rem;
+    top: 0.75rem;
   }
   section {
     padding: 3.5rem 0;

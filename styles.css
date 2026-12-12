@@ -1,18 +1,16 @@
-/* Sugar Saints Cookie Company — FULL Christmas Theme */
+/* Sugar Saints Cookie Company — Atmospheric Winter Theme */
 
 :root {
-  --cream: #FFF8F0;
-  --frost: #E0EEF6;
-  --blush: #F0C8C4;
-  --dusty-rose: #C04040;
-  --pine: #2D5A3D;
-  --sage: #4A7A5A;
-  --soft-gold: #D4A84B;
-  --charcoal: #1E2820;
-  --text: #2A322C;
+  --cream: #FBF7F2;
+  --frost: #E8F1F6;
+  --blush: #E8D0CB;
+  --dusty-rose: #B86B6B;
+  --pine: #3D5C4A;
+  --sage: #6B8F7A;
+  --soft-gold: #C9A86C;
+  --charcoal: #2F3432;
+  --text: #3F4542;
   --white: #FFFFFF;
-  --holly: #9B1B1B;
-  --berry: #C41E3A;
 }
 
 * {
@@ -31,85 +29,6 @@ body {
   color: var(--text);
   line-height: 1.6;
   font-weight: 400;
-  position: relative;
-  overflow-x: hidden;
-}
-
-/* Dense falling snow — three layers */
-.snow-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-}
-
-.snow-layer-1 {
-  background-image:
-    radial-gradient(3px 3px at 5% 8%, #fff 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 15% 25%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 25% 12%, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 35% 40%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 45% 5%, #fff 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 55% 30%, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 65% 18%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 75% 45%, #fff 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 85% 10%, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 95% 35%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 10% 55%, #fff 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 30% 70%, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 50% 60%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 70% 80%, #fff 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 90% 65%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 20% 90%, #fff 50%, transparent 51%),
-    radial-gradient(3px 3px at 40% 95%, #fff 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 60% 88%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 80% 98%, #fff 50%, transparent 51%);
-  background-size: 100% 100%;
-  animation: snow-fall-1 14s linear infinite;
-  opacity: 0.95;
-}
-
-.snow-layer-2 {
-  background-image:
-    radial-gradient(2px 2px at 8% 15%, rgba(255,255,255,0.9) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 18% 50%, rgba(255,255,255,0.85) 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 28% 28%, rgba(255,255,255,0.9) 50%, transparent 51%),
-    radial-gradient(2px 2px at 42% 62%, rgba(255,255,255,0.8) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 58% 8%, rgba(255,255,255,0.9) 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 72% 42%, rgba(255,255,255,0.85) 50%, transparent 51%),
-    radial-gradient(2px 2px at 88% 22%, rgba(255,255,255,0.9) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 12% 78%, rgba(255,255,255,0.8) 50%, transparent 51%),
-    radial-gradient(2px 2px at 48% 85%, rgba(255,255,255,0.85) 50%, transparent 51%),
-    radial-gradient(2.5px 2.5px at 78% 92%, rgba(255,255,255,0.8) 50%, transparent 51%);
-  background-size: 100% 100%;
-  animation: snow-fall-2 20s linear infinite;
-  opacity: 0.75;
-}
-
-.snow-layer-3 {
-  background-image:
-    radial-gradient(1.5px 1.5px at 3% 40%, rgba(255,255,255,0.7) 50%, transparent 51%),
-    radial-gradient(2px 2px at 33% 15%, rgba(255,255,255,0.65) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 63% 55%, rgba(255,255,255,0.7) 50%, transparent 51%),
-    radial-gradient(2px 2px at 93% 30%, rgba(255,255,255,0.6) 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 23% 75%, rgba(255,255,255,0.65) 50%, transparent 51%),
-    radial-gradient(2px 2px at 53% 95%, rgba(255,255,255,0.6) 50%, transparent 51%);
-  background-size: 100% 100%;
-  animation: snow-fall-3 28s linear infinite reverse;
-  opacity: 0.55;
-}
-
-@keyframes snow-fall-1 {
-  from { background-position: 0 0; }
-  to { background-position: 40px 180px; }
-}
-@keyframes snow-fall-2 {
-  from { background-position: 0 0; }
-  to { background-position: -30px 200px; }
-}
-@keyframes snow-fall-3 {
-  from { background-position: 0 0; }
-  to { background-position: 25px 160px; }
 }
 
 .container {
@@ -120,35 +39,15 @@ body {
   z-index: 1;
 }
 
-/* Holiday banner */
-.holiday-banner {
-  background: linear-gradient(90deg, var(--pine) 0%, #3D6B4A 25%, var(--holly) 50%, #3D6B4A 75%, var(--pine) 100%);
-  color: #FFF8F0;
-  text-align: center;
-  padding: 0.7rem 1rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  position: relative;
-  z-index: 100;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
-  border-bottom: 3px solid var(--soft-gold);
-}
-
-.holiday-banner span {
-  display: inline-block;
-}
-
-/* Header */
+/* Soft header */
 .header {
   position: sticky;
   top: 0;
-  background: rgba(255, 248, 240, 0.95);
+  background: rgba(251, 247, 242, 0.94);
   backdrop-filter: blur(12px);
   z-index: 100;
-  border-bottom: 3px solid var(--pine);
+  border-bottom: 1px solid rgba(61, 92, 74, 0.15);
   padding: 0.75rem 0;
-  box-shadow: 0 4px 16px rgba(45, 90, 61, 0.12);
 }
 
 .header-inner {
@@ -191,51 +90,37 @@ body {
   color: var(--dusty-rose);
 }
 
-/* Hero — full festive */
+/* Hero with large winter atmosphere */
 .hero {
   text-align: center;
-  padding: 3.5rem 0 4rem;
-  background:
-    linear-gradient(180deg, rgba(224, 238, 246, 0.85) 0%, transparent 45%),
-    linear-gradient(180deg, #D8EAF2 0%, var(--cream) 40%, #F8EDE4 100%);
+  padding: 5.5rem 0 5rem;
   position: relative;
   overflow: hidden;
-  border-bottom: 4px solid var(--soft-gold);
+  /* Soft winter landscape feel — cool sky fading into warm cream */
+  background:
+    linear-gradient(180deg, rgba(251, 247, 242, 0.55) 0%, rgba(251, 247, 242, 0.75) 45%, rgba(251, 247, 242, 0.92) 100%),
+    radial-gradient(ellipse 120% 80% at 50% -10%, #C5D9E8 0%, transparent 55%),
+    radial-gradient(ellipse 80% 50% at 20% 100%, rgba(180, 200, 190, 0.35) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 45% at 85% 90%, rgba(200, 185, 170, 0.3) 0%, transparent 45%),
+    linear-gradient(180deg, #B8D0E0 0%, #D4E4EC 30%, #E8E4DC 65%, #F5EDE4 100%);
 }
 
-/* Corner trees */
-.hero-decor-left,
-.hero-decor-right {
+/* Soft bokeh / light orbs suggesting snowfall depth */
+.hero::before {
+  content: '';
   position: absolute;
-  bottom: 0.5rem;
-  font-size: 3.5rem;
-  line-height: 1;
-  opacity: 0.7;
+  inset: 0;
   pointer-events: none;
-  z-index: 0;
-}
-
-.hero-decor-left {
-  left: 3%;
-}
-
-.hero-decor-right {
-  right: 3%;
-}
-
-/* Snowflake row across top of hero */
-.hero-snowflakes {
-  position: absolute;
-  top: 0.75rem;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font-size: 1.4rem;
-  letter-spacing: 1.8rem;
-  opacity: 0.55;
-  color: var(--pine);
-  pointer-events: none;
-  z-index: 0;
+  background-image:
+    radial-gradient(circle 8px at 12% 18%, rgba(255,255,255,0.7) 0%, transparent 70%),
+    radial-gradient(circle 12px at 28% 42%, rgba(255,255,255,0.45) 0%, transparent 70%),
+    radial-gradient(circle 6px at 55% 12%, rgba(255,255,255,0.65) 0%, transparent 70%),
+    radial-gradient(circle 10px at 72% 35%, rgba(255,255,255,0.5) 0%, transparent 70%),
+    radial-gradient(circle 14px at 88% 22%, rgba(255,255,255,0.4) 0%, transparent 70%),
+    radial-gradient(circle 7px at 18% 68%, rgba(255,255,255,0.55) 0%, transparent 70%),
+    radial-gradient(circle 11px at 45% 78%, rgba(255,255,255,0.35) 0%, transparent 70%),
+    radial-gradient(circle 9px at 78% 72%, rgba(255,255,255,0.5) 0%, transparent 70%);
+  opacity: 0.9;
 }
 
 .hero-content {
@@ -244,76 +129,67 @@ body {
 }
 
 .hero-logo {
-  height: 130px;
-  margin-bottom: 1rem;
+  height: 140px;
+  margin-bottom: 1.5rem;
   filter: invert(1) brightness(0.25);
 }
 
 .hero h1 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
   font-weight: 700;
   line-height: 1.1;
   color: var(--charcoal);
-  margin-bottom: 0.85rem;
+  margin-bottom: 1rem;
 }
 
 .tagline {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 300;
   color: var(--dusty-rose);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.5rem;
 }
 
 .location {
   font-size: 0.95rem;
   letter-spacing: 0.05em;
   color: var(--sage);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .seasonal-note {
-  display: inline-block;
-  font-size: 1rem;
-  color: #FFF8F0;
-  background: linear-gradient(135deg, var(--pine), var(--holly));
-  border: 2px solid var(--soft-gold);
-  padding: 0.5rem 1.4rem;
-  border-radius: 50px;
+  font-size: 0.95rem;
+  color: var(--pine);
   letter-spacing: 0.03em;
-  margin-bottom: 1.5rem;
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(45, 90, 61, 0.25);
+  margin-bottom: 1.75rem;
+  font-weight: 500;
 }
 
 .btn {
   display: inline-block;
-  padding: 0.9rem 2.1rem;
+  padding: 0.85rem 2rem;
   border-radius: 50px;
   text-decoration: none;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: all 0.2s ease;
 }
 
 .btn-primary {
-  background: var(--berry);
+  background: var(--dusty-rose);
   color: white;
-  box-shadow: 0 4px 18px rgba(196, 30, 58, 0.4);
-  border: 2px solid var(--soft-gold);
+  box-shadow: 0 4px 15px rgba(184, 107, 107, 0.3);
 }
 
 .btn-primary:hover {
-  background: var(--holly);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(155, 27, 27, 0.4);
+  background: #A55A5A;
+  transform: translateY(-2px);
 }
 
 /* Sections */
 section {
-  padding: 4.5rem 0;
+  padding: 5rem 0;
   position: relative;
-  z-index: 1;
 }
 
 h2 {
@@ -324,14 +200,6 @@ h2 {
   color: var(--charcoal);
 }
 
-h2::before {
-  content: '❄ ';
-}
-
-h2::after {
-  content: ' ❄';
-}
-
 .section-intro {
   text-align: center;
   max-width: 600px;
@@ -340,14 +208,29 @@ h2::after {
   color: var(--text);
 }
 
-/* Decorative divider */
-.festive-divider {
+/* About — soft frosted green wash */
+.about-section {
+  background:
+    linear-gradient(180deg, rgba(251, 247, 242, 0.7) 0%, rgba(251, 247, 242, 0.85) 100%),
+    linear-gradient(160deg, #D8E8E0 0%, #E8E4DC 50%, #F0E8E0 100%);
+}
+
+.about-content {
+  max-width: 720px;
+  margin: 0 auto;
   text-align: center;
-  font-size: 1.5rem;
-  letter-spacing: 0.8rem;
-  margin: 0.5rem 0 1.5rem;
-  opacity: 0.7;
-  color: var(--pine);
+  font-size: 1.08rem;
+}
+
+.about-content p {
+  margin-bottom: 1.25rem;
+}
+
+/* Gallery section — clean with soft winter tint */
+.gallery-section {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(251, 247, 242, 0.9) 100%),
+    linear-gradient(180deg, #EEF4F6 0%, var(--cream) 100%);
 }
 
 /* Slideshow */
@@ -357,10 +240,8 @@ h2::after {
   margin: 0 auto 3rem;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 14px 40px rgba(30, 40, 32, 0.15);
-  border: 4px solid var(--soft-gold);
-  outline: 3px solid var(--pine);
-  outline-offset: 3px;
+  box-shadow: 0 12px 36px rgba(47, 52, 50, 0.12);
+  border: 1px solid rgba(201, 168, 108, 0.35);
 }
 
 .slideshow-container {
@@ -384,13 +265,13 @@ h2::after {
 .slideshow-dots {
   text-align: center;
   padding: 0.75rem 0;
-  background: linear-gradient(180deg, #FFF8F0, #F0E8DC);
+  background: rgba(255,255,255,0.94);
 }
 
 .dot {
-  height: 11px;
-  width: 11px;
-  margin: 0 5px;
+  height: 10px;
+  width: 10px;
+  margin: 0 4px;
   background-color: #bbb;
   border-radius: 50%;
   display: inline-block;
@@ -399,7 +280,7 @@ h2::after {
 }
 
 .dot.active {
-  background-color: var(--berry);
+  background-color: var(--dusty-rose);
 }
 
 .fade {
@@ -417,7 +298,7 @@ h2::after {
   }
 }
 
-/* Gallery */
+/* Gallery grid */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -430,18 +311,18 @@ h2::after {
   border-radius: 20px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 10px 30px rgba(30, 40, 32, 0.12);
+  box-shadow: 0 10px 30px rgba(47, 52, 50, 0.08);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
   background: white;
   border: 3px solid transparent;
-  background-image: linear-gradient(white, white), linear-gradient(135deg, var(--berry), var(--soft-gold), var(--pine));
+  background-image: linear-gradient(white, white), linear-gradient(135deg, var(--blush), var(--soft-gold));
   background-origin: border-box;
   background-clip: padding-box, border-box;
 }
 
 .gallery-item:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(196, 30, 58, 0.25);
+  box-shadow: 0 20px 40px rgba(184, 107, 107, 0.16);
 }
 
 .gallery-item img {
@@ -456,25 +337,7 @@ h2::after {
   transform: scale(1.06);
 }
 
-/* About */
-.about-section {
-  background: linear-gradient(180deg, #DCEEE4 0%, #F5EBE3 100%);
-  border-top: 3px solid var(--soft-gold);
-  border-bottom: 3px solid var(--soft-gold);
-}
-
-.about-content {
-  max-width: 720px;
-  margin: 0 auto;
-  text-align: center;
-  font-size: 1.08rem;
-}
-
-.about-content p {
-  margin-bottom: 1.25rem;
-}
-
-/* Order Steps */
+/* Order */
 .order-section {
   background: var(--white);
 }
@@ -489,26 +352,21 @@ h2::after {
 .step {
   text-align: center;
   padding: 1.5rem;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #FFF8F0, #F8F0E8);
-  border: 2px solid rgba(212, 168, 75, 0.35);
 }
 
 .step-number {
-  width: 52px;
-  height: 52px;
-  background: linear-gradient(135deg, var(--berry), var(--holly));
-  color: white;
+  width: 48px;
+  height: 48px;
+  background: var(--blush);
+  color: var(--dusty-rose);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: 'Playfair Display', serif;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 600;
   margin: 0 auto 1rem;
-  border: 2px solid var(--soft-gold);
-  box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
 }
 
 .step h3 {
@@ -524,10 +382,11 @@ h2::after {
   color: var(--sage);
 }
 
-/* Contact */
+/* Contact — soft winter wash */
 .contact-section {
-  background: linear-gradient(180deg, #DCEEE4 0%, var(--cream) 100%);
-  border-top: 3px solid var(--soft-gold);
+  background:
+    linear-gradient(180deg, rgba(251, 247, 242, 0.65) 0%, rgba(251, 247, 242, 0.9) 100%),
+    linear-gradient(180deg, #DCEAE4 0%, var(--cream) 100%);
 }
 
 .contact-grid {
@@ -542,14 +401,14 @@ h2::after {
   padding: 1.75rem;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 6px 24px rgba(30, 40, 32, 0.08);
-  border: 2px solid var(--soft-gold);
+  box-shadow: 0 4px 20px rgba(47, 52, 50, 0.05);
+  border: 1px solid rgba(201, 168, 108, 0.2);
 }
 
 .contact-card h3 {
   font-family: 'Playfair Display', serif;
   margin-bottom: 0.5rem;
-  color: var(--berry);
+  color: var(--dusty-rose);
 }
 
 .contact-card a {
@@ -562,35 +421,19 @@ h2::after {
   color: var(--dusty-rose);
 }
 
-.contact-btn {
-  display: block;
-  width: fit-content;
-  margin: 0 auto;
-}
-
 /* Footer */
 .footer {
-  background: linear-gradient(180deg, var(--pine) 0%, #1A3324 100%);
-  color: #FFF8F0;
+  background: linear-gradient(180deg, #2F3D36 0%, #252A28 100%);
+  color: #E8E0D8;
   text-align: center;
-  padding: 2.5rem 0;
-  font-size: 0.95rem;
-  position: relative;
-  z-index: 1;
-  border-top: 4px solid var(--soft-gold);
-}
-
-.footer-decor {
-  font-size: 1.6rem;
-  letter-spacing: 1rem;
-  margin-bottom: 0.75rem;
-  opacity: 0.85;
+  padding: 2rem 0;
+  font-size: 0.9rem;
 }
 
 .footer .small {
-  opacity: 0.8;
-  margin-top: 0.4rem;
-  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
 }
 
 /* Lightbox */
@@ -634,31 +477,15 @@ h2::after {
     display: none;
   }
   .hero {
-    padding: 3rem 0 2.75rem;
+    padding: 3.5rem 0 3rem;
   }
   .hero-logo {
-    height: 100px;
-  }
-  .hero-snowflakes {
-    font-size: 1rem;
-    letter-spacing: 0.9rem;
-  }
-  .hero-decor-left,
-  .hero-decor-right {
-    font-size: 2.2rem;
-  }
-  .holiday-banner {
-    font-size: 0.8rem;
-    padding: 0.55rem 0.6rem;
+    height: 110px;
   }
   section {
-    padding: 3.25rem 0;
+    padding: 3.5rem 0;
   }
   .gallery-item img {
     height: 220px;
-  }
-  .festive-divider {
-    letter-spacing: 0.4rem;
-    font-size: 1.2rem;
   }
 }

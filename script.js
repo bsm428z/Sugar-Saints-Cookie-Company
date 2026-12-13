@@ -1,3 +1,31 @@
+// Full-width falling snowflakes
+(function createSnowflakes() {
+  const symbols = ['❄', '❅', '❆', '✻', '✼'];
+  const count = 55;
+
+  for (let i = 0; i < count; i++) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    const left = Math.random() * 100;
+    const size = 0.7 + Math.random() * 1.4;
+    const duration = 8 + Math.random() * 14;
+    const delay = Math.random() * 12;
+    const drift = (Math.random() * 120 - 60) + 'px';
+    const opacity = 0.55 + Math.random() * 0.45;
+
+    flake.style.left = left + 'vw';
+    flake.style.fontSize = size + 'rem';
+    flake.style.animationDuration = duration + 's';
+    flake.style.animationDelay = delay + 's';
+    flake.style.setProperty('--drift', drift);
+    flake.style.opacity = opacity;
+
+    document.body.appendChild(flake);
+  }
+})();
+
 // Slideshow
 let slideIndex = 0;
 const slides = document.querySelectorAll('.slide');
@@ -28,9 +56,8 @@ function currentSlide(n) {
   showSlides();
 }
 
-// Auto-advance every 4.5 seconds
 setInterval(showSlides, 4500);
-showSlides(); // Initial display
+showSlides();
 
 // Lightbox
 const galleryItems = document.querySelectorAll('.gallery-item');

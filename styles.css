@@ -1,17 +1,20 @@
-/* Sugar Saints Cookie Company — High-contrast Christmas snow */
+/* Sugar Saints Cookie Company — Warm Dark Christmas Theme */
 
 :root {
-  --cream: #FFF9F3;
-  --frost: #E4EEF5;
-  --blush: #E8C9C4;
-  --dusty-rose: #B85C5C;
-  --berry: #A83232;
-  --pine: #2F5A40;
-  --sage: #5C8A6A;
-  --soft-gold: #C9A04A;
-  --charcoal: #2A302C;
-  --text: #3A403C;
+  --cream: #F5E6D3;
+  --blush: #C4897A;
+  --dusty-rose: #C45C5C;
+  --berry: #B33A3A;
+  --pine: #1E3D2A;
+  --deep-green: #152A1C;
+  --burgundy: #4A1C22;
+  --warm-brown: #3D2A1F;
+  --soft-gold: #D4A84B;
+  --charcoal: #1A1512;
+  --text: #F0E4D4;
+  --text-muted: #C8B8A4;
   --white: #FFFFFF;
+  --card-bg: #2A1F1A;
 }
 
 * {
@@ -26,7 +29,7 @@ html {
 
 body {
   font-family: 'Quicksand', sans-serif;
-  background-color: #D8E4EC;
+  background-color: var(--deep-green);
   color: var(--text);
   line-height: 1.6;
   font-weight: 400;
@@ -34,218 +37,34 @@ body {
   overflow-x: hidden;
 }
 
-/* ========== VISIBLE FALLING SNOW (box-shadow flakes) ========== */
-.snow,
-.snow-2,
-.snow-3 {
+/* Real snowflake particles (created by JS) */
+.snowflake {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #fff;
+  top: -2em;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  line-height: 1;
   pointer-events: none;
   z-index: 9999;
+  user-select: none;
+  text-shadow: 0 0 4px rgba(255,255,255,0.5);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
 }
 
-.snow {
-  box-shadow:
-    20px 40px 0 1px #fff,
-    60px 120px 0 2px #fff,
-    100px 30px 0 1px #fff,
-    140px 200px 0 2px #fff,
-    180px 80px 0 1px #fff,
-    220px 280px 0 2px #fff,
-    260px 150px 0 1px #fff,
-    300px 50px 0 2px #fff,
-    340px 320px 0 1px #fff,
-    380px 180px 0 2px #fff,
-    420px 90px 0 1px #fff,
-    460px 250px 0 2px #fff,
-    500px 40px 0 1px #fff,
-    540px 300px 0 2px #fff,
-    580px 160px 0 1px #fff,
-    620px 70px 0 2px #fff,
-    660px 220px 0 1px #fff,
-    700px 110px 0 2px #fff,
-    740px 290px 0 1px #fff,
-    780px 55px 0 2px #fff,
-    820px 190px 0 1px #fff,
-    860px 330px 0 2px #fff,
-    900px 100px 0 1px #fff,
-    940px 260px 0 2px #fff,
-    980px 45px 0 1px #fff,
-    40px 400px 0 2px #fff,
-    120px 480px 0 1px #fff,
-    200px 420px 0 2px #fff,
-    280px 520px 0 1px #fff,
-    360px 450px 0 2px #fff,
-    440px 500px 0 1px #fff,
-    520px 380px 0 2px #fff,
-    600px 540px 0 1px #fff,
-    680px 410px 0 2px #fff,
-    760px 490px 0 1px #fff,
-    840px 370px 0 2px #fff,
-    920px 530px 0 1px #fff,
-    80px 600px 0 2px #fff,
-    160px 680px 0 1px #fff,
-    240px 620px 0 2px #fff,
-    320px 700px 0 1px #fff,
-    400px 640px 0 2px #fff,
-    480px 720px 0 1px #fff,
-    560px 590px 0 2px #fff,
-    640px 710px 0 1px #fff,
-    720px 650px 0 2px #fff,
-    800px 730px 0 1px #fff,
-    880px 610px 0 2px #fff,
-    50px 800px 0 1px #fff,
-    150px 850px 0 2px #fff,
-    250px 780px 0 1px #fff,
-    350px 880px 0 2px #fff,
-    450px 820px 0 1px #fff,
-    550px 900px 0 2px #fff,
-    650px 760px 0 1px #fff,
-    750px 870px 0 2px #fff,
-    850px 810px 0 1px #fff,
-    950px 890px 0 2px #fff;
-  animation: fall-1 12s linear infinite;
-  opacity: 0.95;
-}
-
-.snow-2 {
-  width: 3px;
-  height: 3px;
-  box-shadow:
-    35px 60px 0 1px #fff,
-    75px 180px 0 0 #fff,
-    115px 90px 0 1px #fff,
-    155px 250px 0 0 #fff,
-    195px 40px 0 1px #fff,
-    235px 310px 0 0 #fff,
-    275px 140px 0 1px #fff,
-    315px 220px 0 0 #fff,
-    355px 70px 0 1px #fff,
-    395px 280px 0 0 #fff,
-    435px 160px 0 1px #fff,
-    475px 30px 0 0 #fff,
-    515px 340px 0 1px #fff,
-    555px 120px 0 0 #fff,
-    595px 200px 0 1px #fff,
-    635px 80px 0 0 #fff,
-    675px 300px 0 1px #fff,
-    715px 50px 0 0 #fff,
-    755px 240px 0 1px #fff,
-    795px 150px 0 0 #fff,
-    835px 320px 0 1px #fff,
-    875px 100px 0 0 #fff,
-    915px 270px 0 1px #fff,
-    955px 20px 0 0 #fff,
-    25px 360px 0 1px #fff,
-    90px 440px 0 0 #fff,
-    170px 390px 0 1px #fff,
-    250px 510px 0 0 #fff,
-    330px 430px 0 1px #fff,
-    410px 560px 0 0 #fff,
-    490px 400px 0 1px #fff,
-    570px 530px 0 0 #fff,
-    650px 460px 0 1px #fff,
-    730px 550px 0 0 #fff,
-    810px 420px 0 1px #fff,
-    890px 500px 0 0 #fff,
-    45px 620px 0 1px #fff,
-    130px 700px 0 0 #fff,
-    210px 640px 0 1px #fff,
-    290px 740px 0 0 #fff,
-    370px 660px 0 1px #fff,
-    450px 750px 0 0 #fff,
-    530px 630px 0 1px #fff,
-    610px 720px 0 0 #fff,
-    690px 680px 0 1px #fff,
-    770px 760px 0 0 #fff,
-    850px 650px 0 1px #fff,
-    930px 730px 0 0 #fff,
-    70px 820px 0 1px #fff,
-    180px 900px 0 0 #fff,
-    300px 840px 0 1px #fff,
-    420px 920px 0 0 #fff,
-    540px 800px 0 1px #fff,
-    660px 910px 0 0 #fff,
-    780px 830px 0 1px #fff,
-    900px 890px 0 0 #fff;
-  animation: fall-2 18s linear infinite;
-  opacity: 0.85;
-}
-
-.snow-3 {
-  width: 2px;
-  height: 2px;
-  box-shadow:
-    10px 80px 0 0 #fff,
-    50px 200px 0 1px #fff,
-    90px 40px 0 0 #fff,
-    130px 320px 0 1px #fff,
-    170px 140px 0 0 #fff,
-    210px 260px 0 1px #fff,
-    250px 60px 0 0 #fff,
-    290px 380px 0 1px #fff,
-    330px 180px 0 0 #fff,
-    370px 100px 0 1px #fff,
-    410px 300px 0 0 #fff,
-    450px 20px 0 1px #fff,
-    490px 240px 0 0 #fff,
-    530px 160px 0 1px #fff,
-    570px 340px 0 0 #fff,
-    610px 70px 0 1px #fff,
-    650px 220px 0 0 #fff,
-    690px 120px 0 1px #fff,
-    730px 360px 0 0 #fff,
-    770px 50px 0 1px #fff,
-    810px 280px 0 0 #fff,
-    850px 190px 0 1px #fff,
-    890px 90px 0 0 #fff,
-    930px 310px 0 1px #fff,
-    30px 450px 0 0 #fff,
-    110px 550px 0 1px #fff,
-    190px 480px 0 0 #fff,
-    270px 600px 0 1px #fff,
-    350px 520px 0 0 #fff,
-    430px 640px 0 1px #fff,
-    510px 460px 0 0 #fff,
-    590px 580px 0 1px #fff,
-    670px 500px 0 0 #fff,
-    750px 620px 0 1px #fff,
-    830px 540px 0 0 #fff,
-    910px 660px 0 1px #fff,
-    60px 720px 0 0 #fff,
-    140px 800px 0 1px #fff,
-    220px 740px 0 0 #fff,
-    300px 860px 0 1px #fff,
-    380px 780px 0 0 #fff,
-    460px 880px 0 1px #fff,
-    540px 700px 0 0 #fff,
-    620px 840px 0 1px #fff,
-    700px 760px 0 0 #fff,
-    780px 900px 0 1px #fff,
-    860px 820px 0 0 #fff,
-    940px 920px 0 1px #fff;
-  animation: fall-3 25s linear infinite;
-  opacity: 0.7;
-}
-
-@keyframes fall-1 {
-  0%   { transform: translateY(-20px) translateX(0); }
-  100% { transform: translateY(110vh) translateX(60px); }
-}
-
-@keyframes fall-2 {
-  0%   { transform: translateY(-40px) translateX(0); }
-  100% { transform: translateY(110vh) translateX(-80px); }
-}
-
-@keyframes fall-3 {
-  0%   { transform: translateY(-10px) translateX(0); }
-  100% { transform: translateY(110vh) translateX(40px); }
+@keyframes snowfall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--drift, 40px)) rotate(360deg);
+    opacity: 0.4;
+  }
 }
 
 .container {
@@ -256,10 +75,10 @@ body {
   z-index: 1;
 }
 
-/* Holiday top bar */
+/* Holiday banner */
 .holiday-banner {
-  background: linear-gradient(90deg, var(--pine) 0%, #3D6B4E 40%, #5A3028 100%);
-  color: #F8F0E6;
+  background: linear-gradient(90deg, #5A1A20 0%, var(--burgundy) 40%, #3D2A1F 100%);
+  color: var(--cream);
   text-align: center;
   padding: 0.7rem 1rem;
   font-size: 0.95rem;
@@ -268,19 +87,19 @@ body {
   position: relative;
   z-index: 10001;
   border-bottom: 3px solid var(--soft-gold);
-  box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.35);
 }
 
 /* Header */
 .header {
   position: sticky;
   top: 0;
-  background: rgba(255, 249, 243, 0.94);
+  background: rgba(21, 42, 28, 0.95);
   backdrop-filter: blur(12px);
   z-index: 10000;
-  border-bottom: 2px solid rgba(47, 90, 64, 0.2);
+  border-bottom: 2px solid rgba(212, 168, 75, 0.35);
   padding: 0.75rem 0;
-  box-shadow: 0 2px 14px rgba(47, 90, 64, 0.08);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.3);
 }
 
 .header-inner {
@@ -294,7 +113,7 @@ body {
   align-items: center;
   gap: 0.75rem;
   text-decoration: none;
-  color: var(--charcoal);
+  color: var(--cream);
   font-family: 'Playfair Display', serif;
   font-weight: 600;
   font-size: 1.15rem;
@@ -303,7 +122,7 @@ body {
 .logo img {
   height: 48px;
   width: auto;
-  filter: invert(1) brightness(0.2);
+  filter: invert(1) brightness(0.95);
 }
 
 .nav {
@@ -313,14 +132,14 @@ body {
 
 .nav a {
   text-decoration: none;
-  color: var(--text);
+  color: var(--text-muted);
   font-weight: 500;
   font-size: 0.95rem;
   transition: color 0.2s;
 }
 
 .nav a:hover {
-  color: var(--dusty-rose);
+  color: var(--soft-gold);
 }
 
 /* Hero */
@@ -330,8 +149,8 @@ body {
   position: relative;
   overflow: hidden;
   background:
-    linear-gradient(180deg, rgba(200, 220, 235, 0.5) 0%, rgba(255, 249, 243, 0.75) 55%, rgba(255, 249, 243, 0.95) 100%),
-    linear-gradient(180deg, #6B93AD 0%, #A0BFD0 35%, #D4DCD6 70%, #F0E8DE 100%);
+    radial-gradient(ellipse 100% 80% at 50% 0%, rgba(90, 40, 45, 0.45) 0%, transparent 55%),
+    linear-gradient(180deg, #1A2E22 0%, #1E2520 40%, #2A1E18 100%);
   border-bottom: 3px solid var(--soft-gold);
 }
 
@@ -343,7 +162,7 @@ body {
 .hero-logo {
   height: 140px;
   margin-bottom: 1.35rem;
-  filter: invert(1) brightness(0.25);
+  filter: invert(1) brightness(0.95);
 }
 
 .hero h1 {
@@ -351,36 +170,37 @@ body {
   font-size: clamp(2.5rem, 6vw, 4.2rem);
   font-weight: 700;
   line-height: 1.1;
-  color: var(--charcoal);
+  color: var(--cream);
   margin-bottom: 1rem;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
 }
 
 .tagline {
   font-size: 1.25rem;
   font-weight: 300;
-  color: var(--dusty-rose);
+  color: var(--blush);
   margin-bottom: 0.5rem;
 }
 
 .location {
   font-size: 0.95rem;
   letter-spacing: 0.05em;
-  color: var(--sage);
+  color: var(--text-muted);
   margin-bottom: 0.9rem;
 }
 
 .seasonal-note {
   display: inline-block;
   font-size: 1rem;
-  color: #F8F0E6;
-  background: linear-gradient(135deg, var(--pine), #1E3D2A);
+  color: var(--cream);
+  background: linear-gradient(135deg, var(--burgundy), #6B2A30);
   border: 2px solid var(--soft-gold);
   padding: 0.5rem 1.4rem;
   border-radius: 50px;
   letter-spacing: 0.03em;
   margin-bottom: 1.75rem;
   font-weight: 600;
-  box-shadow: 0 4px 16px rgba(47, 90, 64, 0.3);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
 }
 
 .btn {
@@ -396,12 +216,12 @@ body {
 .btn-primary {
   background: var(--berry);
   color: white;
-  box-shadow: 0 4px 18px rgba(168, 50, 50, 0.35);
+  box-shadow: 0 4px 18px rgba(179, 58, 58, 0.45);
   border: 2px solid var(--soft-gold);
 }
 
 .btn-primary:hover {
-  background: #8F2828;
+  background: #9A2E2E;
   transform: translateY(-2px);
 }
 
@@ -416,7 +236,7 @@ h2 {
   font-size: clamp(2rem, 4vw, 2.8rem);
   text-align: center;
   margin-bottom: 0.75rem;
-  color: var(--charcoal);
+  color: var(--cream);
 }
 
 .section-intro {
@@ -424,15 +244,14 @@ h2 {
   max-width: 600px;
   margin: 0 auto 2.5rem;
   font-size: 1.05rem;
-  color: var(--text);
+  color: var(--text-muted);
 }
 
+/* About */
 .about-section {
-  background:
-    linear-gradient(180deg, rgba(255, 249, 243, 0.7) 0%, rgba(255, 249, 243, 0.9) 100%),
-    linear-gradient(160deg, #8FB8A0 0%, #D0CCC4 55%, #F0E8E0 100%);
-  border-top: 2px solid rgba(201, 160, 74, 0.35);
-  border-bottom: 2px solid rgba(201, 160, 74, 0.35);
+  background: linear-gradient(180deg, #1A2A20 0%, #241C18 100%);
+  border-top: 2px solid rgba(212, 168, 75, 0.3);
+  border-bottom: 2px solid rgba(212, 168, 75, 0.3);
 }
 
 .about-content {
@@ -440,16 +259,16 @@ h2 {
   margin: 0 auto;
   text-align: center;
   font-size: 1.08rem;
+  color: var(--text-muted);
 }
 
 .about-content p {
   margin-bottom: 1.25rem;
 }
 
+/* Gallery */
 .gallery-section {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,0.35) 0%, rgba(255, 249, 243, 0.9) 100%),
-    linear-gradient(180deg, #A8C4D4 0%, var(--cream) 100%);
+  background: linear-gradient(180deg, #1E2520 0%, #1A1814 100%);
 }
 
 .slideshow {
@@ -458,7 +277,7 @@ h2 {
   margin: 0 auto 3rem;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 14px 40px rgba(42, 48, 44, 0.16);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
   border: 3px solid var(--soft-gold);
 }
 
@@ -483,14 +302,14 @@ h2 {
 .slideshow-dots {
   text-align: center;
   padding: 0.75rem 0;
-  background: rgba(255,249,243,0.96);
+  background: rgba(30, 28, 24, 0.95);
 }
 
 .dot {
   height: 10px;
   width: 10px;
   margin: 0 4px;
-  background-color: #bbb;
+  background-color: #666;
   border-radius: 50%;
   display: inline-block;
   transition: background-color 0.3s;
@@ -498,7 +317,7 @@ h2 {
 }
 
 .dot.active {
-  background-color: var(--berry);
+  background-color: var(--soft-gold);
 }
 
 .fade {
@@ -528,18 +347,18 @@ h2 {
   border-radius: 20px;
   overflow: hidden;
   position: relative;
-  box-shadow: 0 10px 30px rgba(42, 48, 44, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   transition: transform 0.4s ease, box-shadow 0.4s ease;
-  background: white;
+  background: var(--card-bg);
   border: 3px solid transparent;
-  background-image: linear-gradient(white, white), linear-gradient(135deg, var(--blush), var(--soft-gold), var(--sage));
+  background-image: linear-gradient(var(--card-bg), var(--card-bg)), linear-gradient(135deg, var(--berry), var(--soft-gold), var(--pine));
   background-origin: border-box;
   background-clip: padding-box, border-box;
 }
 
 .gallery-item:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(168, 50, 50, 0.2);
+  box-shadow: 0 20px 40px rgba(212, 168, 75, 0.25);
 }
 
 .gallery-item img {
@@ -554,8 +373,9 @@ h2 {
   transform: scale(1.06);
 }
 
+/* Order */
 .order-section {
-  background: var(--white);
+  background: linear-gradient(180deg, #1A1814 0%, #221A16 100%);
 }
 
 .steps {
@@ -569,14 +389,15 @@ h2 {
   text-align: center;
   padding: 1.5rem;
   border-radius: 16px;
-  background: linear-gradient(180deg, #FFF9F3, #F8F0E8);
-  border: 1.5px solid rgba(201, 160, 74, 0.35);
+  background: var(--card-bg);
+  border: 1.5px solid rgba(212, 168, 75, 0.35);
+  color: var(--text-muted);
 }
 
 .step-number {
   width: 50px;
   height: 50px;
-  background: linear-gradient(135deg, var(--berry), #C45A5A);
+  background: linear-gradient(135deg, var(--berry), #8B3030);
   color: white;
   border-radius: 50%;
   display: flex;
@@ -592,21 +413,20 @@ h2 {
 .step h3 {
   font-family: 'Playfair Display', serif;
   margin-bottom: 0.5rem;
-  color: var(--charcoal);
+  color: var(--cream);
 }
 
 .note {
   text-align: center;
   margin-top: 2rem;
   font-style: italic;
-  color: var(--sage);
+  color: var(--text-muted);
 }
 
+/* Contact */
 .contact-section {
-  background:
-    linear-gradient(180deg, rgba(255, 249, 243, 0.55) 0%, rgba(255, 249, 243, 0.92) 100%),
-    linear-gradient(180deg, #8FB8A0 0%, var(--cream) 100%);
-  border-top: 2px solid rgba(201, 160, 74, 0.35);
+  background: linear-gradient(180deg, #1E2520 0%, #152A1C 100%);
+  border-top: 2px solid rgba(212, 168, 75, 0.3);
 }
 
 .contact-grid {
@@ -617,33 +437,35 @@ h2 {
 }
 
 .contact-card {
-  background: white;
+  background: var(--card-bg);
   padding: 1.75rem;
   border-radius: 16px;
   text-align: center;
-  box-shadow: 0 4px 20px rgba(42, 48, 44, 0.08);
-  border: 2px solid rgba(201, 160, 74, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(212, 168, 75, 0.4);
+  color: var(--text-muted);
 }
 
 .contact-card h3 {
   font-family: 'Playfair Display', serif;
   margin-bottom: 0.5rem;
-  color: var(--dusty-rose);
+  color: var(--soft-gold);
 }
 
 .contact-card a {
-  color: var(--charcoal);
+  color: var(--cream);
   text-decoration: none;
   font-weight: 500;
 }
 
 .contact-card a:hover {
-  color: var(--dusty-rose);
+  color: var(--soft-gold);
 }
 
+/* Footer */
 .footer {
-  background: linear-gradient(180deg, var(--pine) 0%, #152820 100%);
-  color: #F0E8DC;
+  background: linear-gradient(180deg, #0F1A14 0%, #0A100C 100%);
+  color: var(--text-muted);
   text-align: center;
   padding: 2.25rem 0;
   font-size: 0.9rem;
@@ -653,11 +475,12 @@ h2 {
 }
 
 .footer .small {
-  opacity: 0.8;
+  opacity: 0.75;
   margin-top: 0.3rem;
   font-size: 0.85rem;
 }
 
+/* Lightbox */
 .lightbox {
   display: none;
   position: fixed;
@@ -666,7 +489,7 @@ h2 {
   top: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.9);
+  background: rgba(0,0,0,0.92);
   align-items: center;
   justify-content: center;
 }
